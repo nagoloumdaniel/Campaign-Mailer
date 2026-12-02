@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 
 import { AppLayout } from '@/components/layout/AppLayout'
-import { RequireAuth } from '@/components/RequireAuth'
+import { FrontDoor } from '@/components/FrontDoor'
 import { Dashboard } from '@/pages/Dashboard'
 import { Login } from '@/pages/Login'
 import { NotFound } from '@/pages/NotFound'
@@ -24,8 +24,8 @@ const page = <T extends Record<string, unknown>>(
 /**
  * Route table.
  *
- * Login and the legal pages stand alone: the first has no navigation to show,
- * the three others have to be readable by someone still deciding whether to
+ * The presentation at `/`, login and the legal pages stand alone: they have no
+ * navigation to show, and the legal ones have to be readable by someone still deciding whether to
  * sign in. Everything else sits behind RequireAuth, inside the application
  * shell.
  *
@@ -49,7 +49,7 @@ export const router = createBrowserRouter([
     ...page(() => import('@/pages/legal/Privacy'), 'Privacy'),
   },
   {
-    element: <RequireAuth />,
+    element: <FrontDoor />,
     children: [
       {
         path: '/',

@@ -15,7 +15,7 @@ Intended users: students sending applications, recruiters, and small B2B prospec
 
 ## Status
 
-**Beta, and staying there for now (22 September 2026).** Campaign Mailer is online at [campaignmailer.vercel.app](https://campaignmailer.vercel.app) and used by beta testers. The owner has chosen to keep it in beta: no public launch and no new roadmap phase until further notice, only requested changes and fixes.
+**Beta, and staying there for now (22 September 2026).** Campaign Mailer is online at [campaignmailer.nagoloum.dev](https://campaignmailer.nagoloum.dev) and used by beta testers. The owner has chosen to keep it in beta: no public launch and no new roadmap phase until further notice, only requested changes and fixes.
 
 **A v1 API, and sign-in with MailFind (1 October 2026).** [MailFind](https://github.com/nagoloumdaniel/MailFind), the companion project that finds the addresses, now reaches this application through a versioned API rather than a file. `POST /api/v1/campaigns` creates a draft and `POST /api/v1/campaigns/:id/contacts` adds up to 2 000 rows to it, both behind a personal integration token with its own scopes, both requiring an `Idempotency-Key` so a replayed batch never duplicates a contact. The document is served on `/api/v1/openapi.json` and contract tests fail when a route and the document disagree. A campaign MailFind creates stays a **draft**: only the user launches it. Each contact keeps where MailFind found it and how it was verified, and the campaign's contact list says which ones came from MailFind, with a link to the page.
 

@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
+import { usePageMeta } from '@/services/seo'
+
 import { GmailAccessBanner } from '../GmailAccessBanner'
 
 import { Footer } from './Footer'
@@ -20,6 +22,9 @@ import { Navbar } from './Navbar'
  */
 export function AppLayout() {
   const { pathname } = useLocation()
+
+  // The signed-in area is private: nothing in it belongs in a search result.
+  usePageMeta({ title: 'Campaign Mailer', index: false })
 
   // A router that swaps the page without moving the scroll leaves the reader
   // halfway down a page they have not seen the top of.
