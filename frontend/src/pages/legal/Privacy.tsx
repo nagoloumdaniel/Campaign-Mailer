@@ -36,7 +36,7 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
 /** Politique de confidentialité. */
 export function Privacy() {
   return (
-    <LegalLayout title="Politique de confidentialité">
+    <LegalLayout title="Politique de confidentialité" path="/legal/confidentialite">
       <Section title="Qui traite vos données">
         <p>
           Le responsable du traitement de vos données de compte est{' '}

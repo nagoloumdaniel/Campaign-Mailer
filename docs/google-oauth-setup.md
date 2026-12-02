@@ -26,15 +26,15 @@ Enable nothing else. Every additional API is a question to answer during verific
 
 **APIs & Services** → **OAuth consent screen**.
 
-| Field                 | Value                                         |
-| --------------------- | --------------------------------------------- |
-| User type             | **External**                                  |
-| App name              | Campaign Mailer                               |
-| User support email    | `landhack049@gmail.com`                       |
-| Developer contact     | `landhack049@gmail.com`                       |
-| Application home page | The production URL, once it exists            |
-| Privacy policy link   | Required for verification; written in Phase 6 |
-| Terms of service link | Same                                          |
+| Field                 | Value                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| User type             | **External**                                                                                                    |
+| App name              | Campaign Mailer                                                                                                 |
+| User support email    | `landhack049@gmail.com`                                                                                         |
+| Developer contact     | `landhack049@gmail.com`                                                                                         |
+| Application home page | `https://campaignmailer.nagoloum.dev` (public page, readable without signing in, names the app and its purpose) |
+| Privacy policy link   | Required for verification; written in Phase 6                                                                   |
+| Terms of service link | Same                                                                                                            |
 
 **Internal** is not an option here: it exists only for Google Workspace organizations, and it would restrict the app to a single domain.
 
@@ -75,7 +75,7 @@ Name: `campaign-mailer-web`.
 
 ```text
 http://localhost:3000/api/auth/google/callback
-https://YOUR-PRODUCTION-DOMAIN/api/auth/google/callback
+https://campaignmailer.nagoloum.dev/api/auth/google/callback
 ```
 
 Google matches these character for character. A trailing slash, `http` instead of `https`, or `127.0.0.1` instead of `localhost` all produce `redirect_uri_mismatch`.

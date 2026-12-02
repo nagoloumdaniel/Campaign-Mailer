@@ -11,6 +11,7 @@ import { MailfindSignInButton } from '@/components/MailfindSignInButton'
 import { ServerUnreachable } from '@/components/ServerUnreachable'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { GOOGLE_PERMISSIONS_URL, type DeletionReport } from '@/services/account'
+import { usePageMeta } from '@/services/seo'
 
 /**
  * The only page a visitor sees before signing in.
@@ -23,6 +24,7 @@ import { GOOGLE_PERMISSIONS_URL, type DeletionReport } from '@/services/account'
  */
 export function Login() {
   const { status } = useAuth()
+  usePageMeta({ title: 'Connexion – Campaign Mailer', index: false })
   const [params] = useSearchParams()
   const error = params.get('error')
   const failed = error === 'google'

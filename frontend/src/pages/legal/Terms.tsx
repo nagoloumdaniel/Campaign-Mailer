@@ -6,7 +6,7 @@ import { LEGAL } from '@/services/legal'
 /** Conditions générales d'utilisation. */
 export function Terms() {
   return (
-    <LegalLayout title="Conditions générales d’utilisation">
+    <LegalLayout title="Conditions générales d’utilisation" path="/legal/cgu">
       <Section title="1. Objet">
         <p>
           Campaign Mailer permet d’envoyer, depuis votre propre compte Gmail, une série

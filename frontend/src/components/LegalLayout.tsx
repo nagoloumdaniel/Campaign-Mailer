@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import { TERMS_UPDATED } from '@/services/legal'
+import { usePageMeta } from '@/services/seo'
 
 import { Footer } from './layout/Footer'
 import { Logo } from './layout/Logo'
@@ -18,7 +19,21 @@ import { ThemeToggle } from './layout/ThemeToggle'
  * These are the only pages here that are read as prose rather than scanned,
  * and a legal text set across a dashboard's full width is one nobody finishes.
  */
-export function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
+export function LegalLayout({
+  title,
+  path,
+  children,
+}: {
+  title: string
+  path: string
+  children: ReactNode
+}) {
+  usePageMeta({
+    title: `${title} – Campaign Mailer`,
+    description: `${title} de Campaign Mailer, l’application qui envoie vos campagnes d’e-mails depuis votre propre compte Gmail.`,
+    path,
+  })
+
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-border">
