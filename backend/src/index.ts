@@ -21,8 +21,11 @@ import {
   reportAlert,
 } from './services/errorReporting.js'
 import { checkReadiness } from './services/readiness.js'
+import { watchProcess } from './services/telegramAlerts.js'
 
 const log = logger.child({ service: 'api' })
+
+watchProcess('backend')
 
 const reporting = initErrorReporting({
   dsn: env.sentryDsn,

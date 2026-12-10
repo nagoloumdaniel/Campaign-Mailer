@@ -1,6 +1,7 @@
 import { Redis } from 'ioredis'
 
 import { logger } from '../logger.js'
+import { alertError } from '../services/telegramAlerts.js'
 
 /**
  * The Redis connection BullMQ runs on.
@@ -21,6 +22,10 @@ export function createQueueConnection(url: string): Redis {
   connection.on('error', (err: Error) => {
     // ioredis reconnects on its own; the log keeps a recurring failure visible.
     logger.warn({ err }, 'Queue Redis connection error')
+    void alertError(err, {
+      layer: 'service',
+      context: { service: 'Redis (Upstash) queue' },
+    })
   })
 
   return connection

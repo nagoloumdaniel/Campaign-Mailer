@@ -50,6 +50,7 @@ import {
   createGoogleTokenEndpoint,
 } from './services/tokenRefresh.js'
 import { createUserRepository } from './services/users.js'
+import { watchProcess } from './services/telegramAlerts.js'
 
 /**
  * The worker process: plans campaigns and sends their messages.
@@ -61,6 +62,8 @@ import { createUserRepository } from './services/users.js'
  */
 
 const log = logger.child({ service: 'worker' })
+
+watchProcess('backend')
 
 const reporting = initErrorReporting({
   dsn: env.sentryDsn,
@@ -161,7 +164,8 @@ const worker = new Worker<CampaignJobData>(
           new Error('Send outcome unknown: contact marked failed, not retried'),
           {
             ...jobContext(job),
-            service: 'worker',
+            service: 'Gmail',
+            layer: 'service',
             fingerprint: ['send-ambiguous'],
           },
         )

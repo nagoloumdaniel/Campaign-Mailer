@@ -54,7 +54,7 @@ Decided on 10 September 2026. The reasoning, including three deliberate departur
 | Email         | Gmail API (`users.messages.send`) over OAuth 2.0             |
 | Auth          | Passport.js, Google OAuth 2.0 strategy                       |
 | Attachments   | Cloudflare R2, S3-compatible                                 |
-| Observability | pino (JSON logs), Sentry                                     |
+| Observability | pino (JSON logs), Sentry, Telegram alerts                    |
 | Tests         | Node's test runner through tsx, Playwright                   |
 | Hosting       | Vercel (frontend), Railway (API and worker), Neon (database) |
 
@@ -159,9 +159,16 @@ Each template explains every variable in place. The ones the backend refuses to 
 | `LOG_LEVEL`                                                            | no                       | `debug` in development, `info` in production.                                                                |
 | `SENTRY_DSN`                                                           | no                       | Error reporting. Off when empty.                                                                             |
 | `WORKER_MONITOR`                                                       | no                       | Worker and queue alerts from the API. On in production, off elsewhere.                                       |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_APP_NAME`          | no                       | Error alerts to a Telegram bot, production only. Off when empty or `A_REMPLIR`. See below.                   |
 | `TRUST_PROXY_HOPS`                                                     | no                       | Proxies whose `X-Forwarded-For` is trusted: 1 behind Railway alone, 2 when Vercel relays `/api`.             |
 | `MAILFIND_URL`                                                         | no                       | MailFind's origin. Empty, both cross sign-in buttons stay inert.                                             |
 | `MAILFIND_SSO_SECRET`                                                  | no                       | Shared with MailFind's `CAMPAIGN_MAILER_SSO_SECRET`, same value, 32 characters at least.                     |
+
+#### Telegram error alerts
+
+Every error reaches the owner's Telegram bot as `[Campaign Mailer] LAYER`, then the title, message, route or service, the top of the stack, the environment and the time. Layers: `FRONTEND` (browser errors, relayed by `POST /api/alerts/client`), `BACKEND` (crashes, worker and jobs), `API` (the Express error handler), `SERVICE INTEGRE` (Cloudflare R2, PostgreSQL, Redis, Gmail send outcome unknown, MailFind), `SECURITE` (CSP reports at `POST /api/alerts/csp`, bursts of refused tokens, secrets or rate limits).
+
+Addresses, keys, tokens, database URLs and query strings are removed first. The same alert is sent once per 10 minutes, 15 messages a minute at most, and a failed send never affects the request. Only `NODE_ENV=production` sends. To check the bot from a terminal: `npm run alerts:test --workspace backend -- --force`. The code is `backend/src/services/telegramAlerts.ts`.
 
 ### `frontend/.env`
 

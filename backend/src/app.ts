@@ -20,6 +20,7 @@ import { createApiRouter, type ApiRouterDeps } from './routes/index.js'
 import { createV1Router } from './routes/v1.js'
 import { pool } from './db/pool.js'
 import { createCampaignRepository } from './services/campaigns.js'
+import { noteRefusal } from './services/telegramAlerts.js'
 import { createContactRepository } from './services/contacts.js'
 import { createIdempotencyRepository } from './services/idempotency.js'
 import { createIntegrationTokenRepository } from './services/integrationTokens.js'
@@ -115,6 +116,10 @@ export function createApp({
       legacyHeaders: false,
       keyGenerator: rateLimitKey,
       message: { error: 'Too many requests' },
+      handler: (req, res, _next, options) => {
+        noteRefusal('rate-limit', { path: req.path })
+        res.status(options.statusCode).json(options.message)
+      },
     }),
   )
 

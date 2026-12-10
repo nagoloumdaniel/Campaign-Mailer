@@ -70,7 +70,62 @@ function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb | null {
 
 let capture: Capture | null = null
 
+/**
+ * The alert chat, through the API: the bot token lives on the server only.
+ * What leaves is the error's name, message and top of stack, plus the path
+ * without its query string. No cookie of the user's is read, no identifier is
+ * added, and the application sets no tracker, so no consent is involved (see
+ * the cookie section of the privacy page). Sent once per distinct error and
+ * per page load; the server dedupes and caps on its own side.
+ */
+const relayed = new Set<string>()
+const MAX_RELAYED = 20
+
+function relayToAlertChat(
+  error: unknown,
+  source: 'window.onerror' | 'unhandledrejection' | 'react',
+): void {
+  const e =
+    error instanceof Error
+      ? error
+      : new Error(typeof error === 'string' ? error : 'Untyped error')
+  const key = `${e.name}|${e.message}`
+
+  if (relayed.has(key) || relayed.size >= MAX_RELAYED) {
+    return
+  }
+  relayed.add(key)
+
+  const stack = e.stack?.split('\n').slice(1, 7).join('\n')
+
+  fetch('/api/alerts/client', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: e.name || 'Error',
+      message: e.message.slice(0, 1_200),
+      ...(stack ? { stack: stack.slice(0, 4_000) } : {}),
+      path: window.location.pathname,
+      source,
+    }),
+    keepalive: true,
+  }).catch(() => {
+    // The alert is best effort: a blocked or offline request changes nothing.
+  })
+}
+
+function listenForErrors(): void {
+  window.addEventListener('error', (event) => {
+    relayToAlertChat(event.error ?? event.message, 'window.onerror')
+  })
+  window.addEventListener('unhandledrejection', (event) => {
+    relayToAlertChat(event.reason, 'unhandledrejection')
+  })
+}
+
 export function initErrorReporting(): void {
+  listenForErrors()
+
   const dsn = import.meta.env.VITE_SENTRY_DSN
 
   if (!dsn) {
@@ -109,5 +164,6 @@ export function onReactError(
   info: { componentStack?: string | undefined },
 ): void {
   console.error(error)
+  relayToAlertChat(error, 'react')
   reportError(error, { componentStack: info.componentStack })
 }

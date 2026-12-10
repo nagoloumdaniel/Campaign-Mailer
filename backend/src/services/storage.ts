@@ -10,6 +10,7 @@ import {
 } from '@aws-sdk/client-s3'
 
 import { env } from '../config/env.js'
+import { alertError } from './telegramAlerts.js'
 
 import {
   AttachmentRejected,
@@ -43,6 +44,20 @@ const client = new S3Client({
   // R2 does not serve the virtual-hosted style these clients default to.
   forcePathStyle: true,
 })
+
+// Every call to the bucket passes here, so a storage failure reaches the alert
+// chat once, whichever caller hit it, and is still thrown to that caller.
+client.middlewareStack.add(
+  (next) => async (args) => {
+    try {
+      return await next(args)
+    } catch (err) {
+      void alertError(err, { layer: 'service', context: { service: 'Cloudflare R2' } })
+      throw err
+    }
+  },
+  { step: 'initialize', name: 'alertOnFailure' },
+)
 
 /**
  * The bucket, for objects that are not attachments: database backups today.

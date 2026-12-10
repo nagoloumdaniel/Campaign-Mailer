@@ -2,6 +2,7 @@ import pg from 'pg'
 
 import { env } from '../config/env.js'
 import { logger } from '../logger.js'
+import { alertError } from '../services/telegramAlerts.js'
 
 /**
  * The connection pool the API and the workers share within a process.
@@ -30,6 +31,7 @@ pool.on('error', (err) => {
   // An idle client failing is not fatal: the pool discards it and opens
   // another. Logging it keeps a recurring network problem visible.
   logger.warn({ err }, 'Idle database client error')
+  void alertError(err, { layer: 'service', context: { service: 'PostgreSQL (Neon)' } })
 })
 
 export async function closePool(): Promise<void> {
