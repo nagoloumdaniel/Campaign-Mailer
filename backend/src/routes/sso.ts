@@ -13,6 +13,7 @@ import {
   type SsoConfig,
   type SsoExchange,
 } from '../services/sso.js'
+import { noteRefusal } from '../services/telegramAlerts.js'
 import type { UserRepository, UserRow } from '../services/users.js'
 
 declare module 'express-session' {
@@ -52,6 +53,7 @@ export function createSsoTokenRouter({ codes, config }: SsoProviderDeps): Router
     const provided = header.startsWith('Bearer ') ? header.slice(7) : ''
 
     if (!secretMatches(provided, config.secret)) {
+      noteRefusal('sso-secret', { path: req.originalUrl })
       res.status(401).json({ error: 'Secret refused', code: 'invalid_client' })
       return
     }

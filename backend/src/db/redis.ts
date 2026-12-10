@@ -2,6 +2,7 @@ import { createClient } from 'redis'
 
 import { env } from '../config/env.js'
 import { logger } from '../logger.js'
+import { alertError } from '../services/telegramAlerts.js'
 
 /**
  * Redis connection for the session store.
@@ -31,6 +32,10 @@ redis.on('error', (err: Error) => {
   // node-redis reconnects on its own. Logging keeps a recurring failure
   // visible instead of silent.
   logger.warn({ err }, 'Session Redis connection error')
+  void alertError(err, {
+    layer: 'service',
+    context: { service: 'Redis (Upstash) sessions' },
+  })
 })
 
 /** node-redis 4+ connects explicitly; nothing works before this resolves. */

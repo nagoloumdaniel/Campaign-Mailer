@@ -22,6 +22,7 @@
     "migrate:latest": "npm run migrate -- up",
     "migrate:down": "npm run migrate -- down",
     "migrate:create": "npm run migrate -- create",
+    "alerts:test": "tsx --env-file-if-exists=.env src/scripts/testTelegramAlert.ts",
     "metrics": "tsx --env-file-if-exists=.env src/scripts/metrics.ts",
     "backup:list": "tsx --env-file-if-exists=.env src/scripts/backup.ts list",
     "backup:create": "tsx --env-file-if-exists=.env src/scripts/backup.ts create",

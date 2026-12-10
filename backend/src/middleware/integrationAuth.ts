@@ -6,6 +6,7 @@ import {
   type IntegrationScope,
   type IntegrationTokenRepository,
 } from '../services/integrationTokens.js'
+import { noteRefusal } from '../services/telegramAlerts.js'
 
 export interface IntegrationUserLookup {
   /** The account as the session would carry it: the terms gate reads it. */
@@ -36,6 +37,7 @@ export function requireIntegrationToken(
 ): RequestHandler {
   return async (req, res, next) => {
     const refuse = () => {
+      noteRefusal('integration-token', { path: req.path })
       res.setHeader('WWW-Authenticate', 'Bearer realm="Campaign Mailer"')
       res.status(401).json({ error: 'Invalid integration token', code: 'invalid_token' })
     }

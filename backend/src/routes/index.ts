@@ -25,6 +25,7 @@ import { createUserRepository } from '../services/users.js'
 import { TEMPLATE_VARIABLES } from '../services/template.js'
 
 import { createAddressBookRouter } from './addressBook.js'
+import { createAlertsRouter } from './alerts.js'
 import { createAttachmentRouter } from './attachment.js'
 import { authRouter } from './auth.js'
 import { createCampaignRouter } from './campaigns.js'
@@ -64,6 +65,10 @@ export function createApiRouter(deps: ApiRouterDeps = {}): Router {
   apiRouter.get('/health', (_req, res) => {
     res.json({ status: 'ok', uptime: Math.round(process.uptime()) })
   })
+
+  // Before the session-bound routes: a browser error or a CSP report can come
+  // from a visitor who is not signed in, and carries no cookie of its own.
+  apiRouter.use('/alerts', createAlertsRouter())
 
   if (deps.checkReadiness) {
     apiRouter.use('/ready', createReadyRouter(deps.checkReadiness))

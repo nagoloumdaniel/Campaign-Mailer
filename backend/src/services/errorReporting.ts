@@ -1,5 +1,7 @@
 import * as Sentry from '@sentry/node'
 
+import { alertError, type Layer } from './telegramAlerts.js'
+
 /**
  * Error reporting to Sentry, for the API and the worker.
  *
@@ -35,6 +37,8 @@ export interface ErrorContext {
   campaignId?: string
   contactId?: string
   reason?: string
+  /** Telegram layer. Defaults from `service`: the API is `api`, anything else `backend`. */
+  layer?: Layer
 }
 
 const SECRETS: readonly [RegExp, string][] = [
@@ -91,7 +95,15 @@ export function scrubEvent(event: SentryEvent): SentryEvent {
 }
 
 export function toCaptureContext(context: ErrorContext) {
-  const { level = 'error', service, job, userId, fingerprint, ...extra } = context
+  const {
+    level = 'error',
+    service,
+    job,
+    userId,
+    fingerprint,
+    layer: _layer,
+    ...extra
+  } = context
 
   return {
     level,
@@ -134,6 +146,20 @@ export function initErrorReporting(
 
 export function reportError(err: unknown, context: ErrorContext = {}): void {
   active?.captureException(err, toCaptureContext(context))
+
+  // A warning is routine (a recipient Gmail refused); only errors need a person.
+  if (context.level !== 'warning') {
+    void alertError(err, {
+      layer: context.layer ?? (context.service === 'api' ? 'api' : 'backend'),
+      context: {
+        service: context.service,
+        job: context.job,
+        method: context.method,
+        path: context.path,
+        requestId: context.requestId,
+      },
+    })
+  }
 }
 
 /**

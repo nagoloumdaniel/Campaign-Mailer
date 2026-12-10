@@ -5,6 +5,7 @@ import type { Pool } from 'pg'
 import { z } from 'zod'
 
 import { USER_COLUMNS, type UserRow } from './users.js'
+import { alertError } from './telegramAlerts.js'
 
 /**
  * Sign in with MailFind, both ways (MailFind decision D-26).
@@ -124,19 +125,34 @@ export type SsoExchange = (code: string) => Promise<SsoIdentity>
  */
 export function createSsoExchange(config: SsoConfig): SsoExchange {
   return async (code) => {
-    const res = await fetch(`${config.partnerUrl}/api/sso/token`, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${config.secret}`,
-        'content-type': 'application/json',
-        accept: 'application/json',
-      },
-      body: JSON.stringify({ code }),
-      redirect: 'error',
-      signal: AbortSignal.timeout(10_000),
-    })
+    let res: Response
+
+    try {
+      res = await fetch(`${config.partnerUrl}/api/sso/token`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${config.secret}`,
+          'content-type': 'application/json',
+          accept: 'application/json',
+        },
+        body: JSON.stringify({ code }),
+        redirect: 'error',
+        signal: AbortSignal.timeout(10_000),
+      })
+    } catch (err) {
+      // MailFind unreachable or too slow: the integration is down, not the user.
+      void alertError(err, { layer: 'service', context: { service: 'MailFind SSO' } })
+      throw err
+    }
 
     if (!res.ok) {
+      // 400 is a spent or unknown code, routine. A refused secret or a 5xx is the integration.
+      if (res.status !== 400) {
+        void alertError(new Error(`MailFind answered ${String(res.status)}`), {
+          layer: 'service',
+          context: { service: 'MailFind SSO' },
+        })
+      }
       throw new Error(`MailFind refused the code (${String(res.status)})`)
     }
 
