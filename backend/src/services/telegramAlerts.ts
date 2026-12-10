@@ -10,7 +10,7 @@
  * without the database and Redis: this module has to work, and be tested, alone.
  */
 
-import { innerErrors } from './errorDetail.js'
+import { innerErrors, isUnreachable } from './errorDetail.js'
 
 export type Layer = 'frontend' | 'backend' | 'api' | 'service' | 'security'
 
@@ -168,6 +168,9 @@ export function alertError(
   error: unknown,
   base: Omit<Alert, 'title' | 'message' | 'stack'>,
 ): Promise<void> {
+  // A sleeping database is expected on Railway and heals at the next plan.
+  if (isUnreachable(error)) return Promise.resolve()
+
   const e =
     error instanceof Error
       ? error
