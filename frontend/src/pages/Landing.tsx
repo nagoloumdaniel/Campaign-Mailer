@@ -5,7 +5,6 @@ import { Footer } from '@/components/layout/Footer'
 import { Logo } from '@/components/layout/Logo'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { GoogleSignInButton } from '@/components/GoogleSignInButton'
-import { MailfindSignInButton } from '@/components/MailfindSignInButton'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { usePageMeta } from '@/services/seo'
 
@@ -104,7 +103,6 @@ export function Landing() {
             </p>
             <div className="mt-4 space-y-2.5">
               <GoogleSignInButton />
-              <MailfindSignInButton />
             </div>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">
               En continuant, vous acceptez les{' '}
