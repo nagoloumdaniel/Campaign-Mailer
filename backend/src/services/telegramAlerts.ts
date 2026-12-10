@@ -10,6 +10,8 @@
  * without the database and Redis: this module has to work, and be tested, alone.
  */
 
+import { innerErrors } from './errorDetail.js'
+
 export type Layer = 'frontend' | 'backend' | 'api' | 'service' | 'security'
 
 export interface Alert {
@@ -176,7 +178,9 @@ export function alertError(
     .map((line) => line.trim())
     .join('\n')
 
-  return sendAlert({ ...base, title: e.name || 'Error', message: e.message, stack })
+  const message = [e.message, ...innerErrors(e)].filter(Boolean).join('\n')
+
+  return sendAlert({ ...base, title: e.name || 'Error', message, stack })
 }
 
 /**

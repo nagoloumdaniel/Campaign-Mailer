@@ -1,5 +1,7 @@
 import pino, { type DestinationStream, type Logger, type LoggerOptions } from 'pino'
 
+import { innerErrors } from './services/errorDetail.js'
+
 /**
  * The one logger, shared by the API and the worker.
  *
@@ -49,6 +51,13 @@ export function createLogger(
     level: process.env.LOG_LEVEL ?? (underTest ? 'silent' : 'info'),
     timestamp: pino.stdTimeFunctions.isoTime,
     redact: { paths: REDACTED_PATHS, censor: '[redacted]' },
+    serializers: {
+      err: (err: unknown) => {
+        const base = pino.stdSerializers.err(err as Error)
+        const causes = innerErrors(err)
+        return causes.length > 0 ? { ...base, causes } : base
+      },
+    },
     ...(pretty
       ? {
           transport: {
