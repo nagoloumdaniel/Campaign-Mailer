@@ -4,7 +4,7 @@ import { LEGAL } from '@/services/legal'
 /** Mentions légales, as article 6 of the LCEN requires of a published service. */
 export function LegalNotice() {
   return (
-    <LegalLayout title="Mentions légales">
+    <LegalLayout title="Mentions légales" path="/legal/mentions">
       <Section title="Éditeur">
         <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
           <dt className="text-ink-muted">Nom</dt>

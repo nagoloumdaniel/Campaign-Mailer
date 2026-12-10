@@ -2,14 +2,85 @@
 <html lang="fr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)" />
+
+    <title>Campaign Mailer – Campagnes d’e-mails personnalisés depuis votre Gmail</title>
     <meta
       name="description"
-      content="Envoyez des campagnes d’e-mails personnalisés depuis votre propre compte Gmail, à un rythme maîtrisé."
+      content="Campaign Mailer envoie vos campagnes d’e-mails personnalisés depuis votre propre compte Gmail : un message, une liste de contacts, des envois étalés sur plusieurs jours."
     />
-    <title>Campaign Mailer</title>
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Campaign Mailer" />
+    <link rel="canonical" href="https://campaignmailer.nagoloum.dev/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Campaign Mailer" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta
+      property="og:title"
+      content="Campaign Mailer – Campagnes d’e-mails personnalisés depuis votre Gmail"
+    />
+    <meta
+      property="og:description"
+      content="Campaign Mailer envoie vos campagnes d’e-mails personnalisés depuis votre propre compte Gmail : un message, une liste de contacts, des envois étalés sur plusieurs jours."
+    />
+    <meta property="og:url" content="https://campaignmailer.nagoloum.dev/" />
+    <meta
+      property="og:image"
+      content="https://campaignmailer.nagoloum.dev/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Campaign Mailer : vos campagnes d’e-mails, envoyées depuis votre propre Gmail."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://campaignmailer.nagoloum.dev/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Campaign Mailer : vos campagnes d’e-mails, envoyées depuis votre propre Gmail."
+    />
+
+    <!-- Structured data. A data block, not a script: the Content-Security-Policy
+         does not run it, and it states only what the home page says. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://campaignmailer.nagoloum.dev/#website",
+            "url": "https://campaignmailer.nagoloum.dev/",
+            "name": "Campaign Mailer",
+            "inLanguage": "fr-FR"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://campaignmailer.nagoloum.dev/#app",
+            "name": "Campaign Mailer",
+            "url": "https://campaignmailer.nagoloum.dev/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "fr-FR",
+            "description": "Application web qui envoie des campagnes d’e-mails personnalisés depuis le compte Gmail de l’utilisateur, à un rythme maîtrisé.",
+            "image": "https://campaignmailer.nagoloum.dev/og-image.png",
+            "author": { "@type": "Person", "name": "Daniel Nagoloum Talla" }
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +93,37 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- For a reader that does not run JavaScript: the same facts as the home
+         page, so the purpose of the application never depends on a script. -->
+    <noscript>
+      <main
+        style="
+          max-width: 40rem;
+          margin: 0 auto;
+          padding: 2rem 1.25rem;
+          font-family: system-ui, sans-serif;
+          line-height: 1.6;
+        "
+      >
+        <h1>Campaign Mailer</h1>
+        <p>
+          Campaign Mailer envoie vos campagnes d’e-mails personnalisés depuis votre propre
+          compte Gmail. Vous écrivez un message avec des variables, vous importez vos
+          contacts depuis un fichier CSV, et l’application envoie chaque e-mail un par un,
+          étalé sur plusieurs jours, du lundi au samedi de 9 h à 19 h.
+        </p>
+        <p>
+          L’application demande l’autorisation d’envoyer des e-mails en votre nom
+          (gmail.send), et rien d’autre : elle ne lit pas votre boîte de réception.
+        </p>
+        <p>Cette application a besoin de JavaScript pour fonctionner.</p>
+        <ul>
+          <li><a href="/legal/confidentialite">Politique de confidentialité</a></li>
+          <li><a href="/legal/cgu">Conditions d’utilisation</a></li>
+          <li><a href="/legal/mentions">Mentions légales</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

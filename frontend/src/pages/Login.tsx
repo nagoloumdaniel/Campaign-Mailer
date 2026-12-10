@@ -7,10 +7,10 @@ import { Logo } from '@/components/layout/Logo'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { FullPageSpinner } from '@/components/FullPageSpinner'
 import { GoogleSignInButton } from '@/components/GoogleSignInButton'
-import { MailfindSignInButton } from '@/components/MailfindSignInButton'
 import { ServerUnreachable } from '@/components/ServerUnreachable'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { GOOGLE_PERMISSIONS_URL, type DeletionReport } from '@/services/account'
+import { usePageMeta } from '@/services/seo'
 
 /**
  * The only page a visitor sees before signing in.
@@ -23,6 +23,7 @@ import { GOOGLE_PERMISSIONS_URL, type DeletionReport } from '@/services/account'
  */
 export function Login() {
   const { status } = useAuth()
+  usePageMeta({ title: 'Connexion – Campaign Mailer', index: false })
   const [params] = useSearchParams()
   const error = params.get('error')
   const failed = error === 'google'
@@ -124,12 +125,7 @@ export function Login() {
 
           <div className="mt-6 space-y-2.5">
             <GoogleSignInButton />
-            <MailfindSignInButton />
           </div>
-          <p className="mt-2.5 text-[12px] leading-relaxed text-ink-muted">
-            Un seul compte par adresse : par Google ou par MailFind, vous retrouvez le
-            même.
-          </p>
         </div>
 
         <div aria-hidden="true" className="hidden w-px self-stretch bg-border md:block" />

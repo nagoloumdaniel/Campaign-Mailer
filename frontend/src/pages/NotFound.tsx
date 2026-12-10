@@ -4,6 +4,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Logo } from '@/components/layout/Logo'
 import { LinkButton } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
+import { usePageMeta } from '@/services/seo'
 
 /**
  * A page that does not exist, said in the application's own voice.
@@ -17,6 +18,8 @@ import { Icon } from '@/components/ui/Icon'
  * wants the home page, a stale bookmark to a deleted campaign wants the list.
  */
 export function NotFound() {
+  usePageMeta({ title: 'Page introuvable – Campaign Mailer', index: false })
+
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="px-5 pt-5">

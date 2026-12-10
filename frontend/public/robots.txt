@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /campaigns
+Disallow: /contacts
+Disallow: /history
+Disallow: /account
+
+Sitemap: https://campaignmailer.nagoloum.dev/sitemap.xml
