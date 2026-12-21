@@ -53,7 +53,7 @@ Before a commit: `npm run verify`, plus `npm run test:coverage` when backend cod
 
 ## Stack, and the three deliberate departures from the specification
 
-The French specification (`Cahier des Charges v1.0`) left several alternatives open. They were closed on 10 September 2026: PostgreSQL, BullMQ on Redis, Express, React 19 + Vite + Tailwind, Passport.js with the Google OAuth 2.0 strategy, Vercel for the frontend, Railway for the backend.
+The French specification (`Cahier des Charges v1.0`) left several alternatives open. They were closed on 10 September 2026: PostgreSQL, BullMQ on Redis, Express, React + Vite + Tailwind, Passport.js with the Google OAuth 2.0 strategy, Vercel for the frontend, Railway for the backend.
 
 Three choices contradict the written specification on purpose. Do not "correct" them back:
 

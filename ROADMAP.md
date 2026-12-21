@@ -111,7 +111,7 @@ Deux écarts au CDC sont volontaires (stockage objet au lieu de Drive, TypeScrip
   → skills : `lean-build`
 - Générer le `CLAUDE.md` du projet (stack, commandes, conventions, pièges connus).
   → skills : `init`
-- Scaffolder `frontend/` : React 19 + Vite + TypeScript + Tailwind CSS + React Router.
+- Scaffolder `frontend/` : React + Vite + TypeScript + Tailwind CSS + React Router.
   → skills : `react-best-practices`, `lean-build`
 - Scaffolder `backend/` : Express + TypeScript, structure `routes/`, `controllers/`, `services/`, `models/`, `middleware/`, `jobs/`.
   → skills : `lean-build`

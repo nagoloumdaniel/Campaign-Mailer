@@ -1,10 +1,10 @@
 # Campaign Mailer
 
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Express](https://img.shields.io/badge/Express_5-000000?style=flat-square&logo=express&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![PostgreSQL](<https://img.shields.io/badge/PostgreSQL_(Neon)-4169E1?style=flat-square&logo=postgresql&logoColor=white>)
 ![Redis](https://img.shields.io/badge/BullMQ_%2F_Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
@@ -81,8 +81,8 @@ Decided on 10 September 2026. The reasoning, including three deliberate departur
 
 | Layer         | Choice                                                       |
 | ------------- | ------------------------------------------------------------ |
-| Frontend      | React 19, Vite, TypeScript, Tailwind CSS, React Router       |
-| Backend       | Node.js, Express 5, TypeScript                               |
+| Frontend      | React, Vite, TypeScript, Tailwind CSS, React Router          |
+| Backend       | Node.js, Express, TypeScript                                 |
 | Database      | PostgreSQL on Neon                                           |
 | Queue         | BullMQ on Redis                                              |
 | Email         | Gmail API (`users.messages.send`) over OAuth 2.0             |
