@@ -2,6 +2,7 @@ import express, { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 import { z } from 'zod'
 
+import { isBrowserNoise, isExtensionViolation } from '../services/alertNoise.js'
 import { sendAlert } from '../services/telegramAlerts.js'
 
 const clientErrorSchema = z.object({
@@ -67,13 +68,16 @@ export function createAlertsRouter(): Router {
 
     if (parsed.success) {
       const { title, message, stack, path, source } = parsed.data
-      void sendAlert({
-        layer: 'frontend',
-        title,
-        message,
-        stack,
-        context: { path, source },
-      })
+
+      if (!isBrowserNoise({ title, message, stack })) {
+        void sendAlert({
+          layer: 'frontend',
+          title,
+          message,
+          stack,
+          context: { path, source },
+        })
+      }
     }
 
     // 204 whether it parsed or not: the browser can do nothing with an answer.
@@ -90,7 +94,7 @@ export function createAlertsRouter(): Router {
     (req, res) => {
       const parsed = cspReportSchema.safeParse(req.body)
 
-      if (parsed.success) {
+      if (parsed.success && !isExtensionViolation(parsed.data.blocked)) {
         const { directive, blocked, page } = parsed.data
 
         void sendAlert({

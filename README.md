@@ -202,7 +202,7 @@ Each template explains every variable in place. The ones the backend refuses to 
 
 Every error reaches the owner's Telegram bot as `[Campaign Mailer] LAYER`, then the title, message, route or service, the top of the stack, the environment and the time. Layers: `FRONTEND` (browser errors, relayed by `POST /api/alerts/client`), `BACKEND` (crashes, worker and jobs), `API` (the Express error handler), `SERVICE INTEGRE` (Cloudflare R2, PostgreSQL, Redis, Gmail send outcome unknown, MailFind), `SECURITE` (CSP reports at `POST /api/alerts/csp`, bursts of refused tokens, secrets or rate limits).
 
-Addresses, keys, tokens, database URLs and query strings are removed first. The same alert is sent once per 10 minutes, 15 messages a minute at most, and a failed send never affects the request. Only `NODE_ENV=production` sends. To check the bot from a terminal: `npm run alerts:test --workspace backend -- --force`. The code is `backend/src/services/telegramAlerts.ts`.
+Addresses, keys, tokens, database URLs and query strings are removed first. The same alert is sent once per 10 minutes, 15 messages a minute at most, and a failed send never affects the request. Failures that heal on their own or that the application did not cause are logged and sent to Sentry but not to Telegram: a database that is asleep, a dropped PostgreSQL or Redis connection, a browser that lost its network or kept a tab open across a deploy, and anything injected by a browser extension (`backend/src/services/alertNoise.ts`). Only `NODE_ENV=production` sends. To check the bot from a terminal: `npm run alerts:test --workspace backend -- --force`. The code is `backend/src/services/telegramAlerts.ts`.
 
 ### `frontend/.env`
 

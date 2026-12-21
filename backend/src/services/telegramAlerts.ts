@@ -10,6 +10,7 @@
  * without the database and Redis: this module has to work, and be tested, alone.
  */
 
+import { isTransientConnection } from './alertNoise.js'
 import { innerErrors, isUnreachable } from './errorDetail.js'
 
 export type Layer = 'frontend' | 'backend' | 'api' | 'service' | 'security'
@@ -169,7 +170,7 @@ export function alertError(
   base: Omit<Alert, 'title' | 'message' | 'stack'>,
 ): Promise<void> {
   // A sleeping database is expected on Railway and heals at the next plan.
-  if (isUnreachable(error)) return Promise.resolve()
+  if (isUnreachable(error) || isTransientConnection(error)) return Promise.resolve()
 
   const e =
     error instanceof Error
