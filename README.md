@@ -1,10 +1,10 @@
 # Campaign Mailer
 
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Express](https://img.shields.io/badge/Express_5-000000?style=flat-square&logo=express&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![PostgreSQL](<https://img.shields.io/badge/PostgreSQL_(Neon)-4169E1?style=flat-square&logo=postgresql&logoColor=white>)
 ![Redis](https://img.shields.io/badge/BullMQ_%2F_Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
@@ -30,18 +30,26 @@ Intended users: students sending applications, recruiters, and small B2B prospec
 
 ## Démo
 
-Démo en ligne : **[campaignmailer.vercel.app](https://campaignmailer.vercel.app)**
+Démo en ligne : **[campaignmailer.nagoloum.dev](https://campaignmailer.nagoloum.dev)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/captures/campaign-mailer-connexion-sombre.png">
   <img alt="Campaign Mailer's sign-in page: continue with Google or with MailFind, and the three things a person should know before granting send access" src="docs/captures/campaign-mailer-connexion.png">
 </picture>
 
+Captures de l'application réelle, sur des données de démonstration :
+
+![Le tableau de bord : campagnes, e-mails envoyés, quota quotidien et prochains envois](docs/captures/campaign-mailer-tableau-de-bord.webp)
+
+![L'éditeur de campagne : message, variables, pièces jointes, contacts et aperçu en direct](docs/captures/campaign-mailer-editeur.webp)
+
+![Une campagne terminée : progression, statistiques et envois par jour](docs/captures/campaign-mailer-campagne-terminee.webp)
+
 ---
 
 ## Status
 
-**Beta, and staying there for now (22 September 2026).** Campaign Mailer is online at [campaignmailer.nagoloum.dev](https://campaignmailer.nagoloum.dev) and used by beta testers. The owner has chosen to keep it in beta: no public launch and no new roadmap phase until further notice, only requested changes and fixes.
+**Finished, and in beta (21 December 2026).** The product scope is delivered: phases 0 to 7 of the roadmap, the interface rebuild and the changes listed below. Campaign Mailer is deployed on Vercel and Railway, online at [campaignmailer.nagoloum.dev](https://campaignmailer.nagoloum.dev), and used by beta testers. The owner keeps it in beta on purpose (decision of 22 September 2026): no public launch and no Phase 9 work until further notice, only requested changes and fixes. What stays open is not development: the Google verification request (last paragraph of this section) and the public launch.
 
 **A v1 API, and sign-in with MailFind (1 October 2026).** [MailFind](https://github.com/nagoloumdaniel/MailFind), the companion project that finds the addresses, now reaches this application through a versioned API rather than a file. `POST /api/v1/campaigns` creates a draft and `POST /api/v1/campaigns/:id/contacts` adds up to 2 000 rows to it, both behind a personal integration token with its own scopes, both requiring an `Idempotency-Key` so a replayed batch never duplicates a contact. The document is served on `/api/v1/openapi.json` and contract tests fail when a route and the document disagree. A campaign MailFind creates stays a **draft**: only the user launches it. Each contact keeps where MailFind found it and how it was verified, and the campaign's contact list says which ones came from MailFind, with a link to the page.
 
@@ -53,15 +61,15 @@ The two applications are also each other's identity provider: "Continuer avec Ma
 
 **Sending on the second (22 September 2026).** A campaign due at 10:00 used to wait for the worker's next quarter-hour plan and leave at 10:13; the plan now runs at the exact instant something becomes sendable, a launch wakes the worker at once, and each queued send's time is stored so the campaign page and the dashboard count down to it live, with a bar that fills until it leaves. The daily pace is hidden when a campaign fits in one day, and the message preview reads like an opened email, on a computer or a phone, stepping through the first ten contacts. The roadmap gains recipient verification and the integration with MailFind, the companion project that finds the addresses. A **Contacts** page, the fourth destination of the navigation, lists every contact of the account across its campaigns, whether imported from a CSV, typed by hand or sent by MailFind: searchable, sortable by company, name, address, campaign, status or date, paginated, with creation, editing and removal under the campaign's own rules.
 
-**Interface rebuilt, awaiting review (16 September 2026).** The whole web application was redesigned around a shared design system: one palette in two themes, one type scale, one icon family, and a floating navigation over three destinations — accueil, campagnes, historique. Every page now has a skeleton while it loads, an empty state when there is nothing, and a confirmation before anything irreversible. The campaign editor is split, writing on the left and a preview on the right that follows the keyboard; the "Générer l'aperçu" button is gone.
+**Interface rebuilt (16 September 2026).** The whole web application was redesigned around a shared design system: one palette in two themes, one type scale, one icon family, and a floating navigation over four destinations: accueil, campagnes, contacts, historique. Every page has a skeleton while it loads, an empty state when there is nothing, and a confirmation before anything irreversible. The campaign editor is split, writing on the left and a preview on the right that follows the keyboard.
 
-Five changes go deeper than the interface, and each came with its migration and its tests: a campaign now has a **type** (prospection, relance, alternance / stage, marketing, personnalisée); it carries up to **five attachments** instead of one; sending is restricted to **office hours, 10:00–17:59** on the campaign's own clock, so a campaign launched in the evening starts the next morning; an **historique** lists every message the account has sent and turns a selection into a follow-up campaign without re-importing anything; and the dashboard **proposes a split of the daily allowance** when several live campaigns together ask for more than it holds.
+Five changes went deeper than the interface, and each came with its migration and its tests: a campaign has a **type** (prospection, relance, alternance / stage, marketing, personnalisée); it carries up to **five attachments**; sending is restricted to office hours (since 22 September: Monday to Saturday, 09:00 to 19:00, as described above); the **historique** lists every message the account has sent and turns a selection into a follow-up campaign without re-importing anything; and the dashboard **proposes a split of the daily allowance** when several live campaigns together ask for more than it holds.
 
-**Phase 7 — tests, observability and documentation, awaiting review.** Structured logs carry a request id and a job id; errors reach Sentry once a DSN is set; `/api/health` and `/api/ready` report the process, its dependencies, the queue depth and the worker's heartbeat; alerts fire on a send error rate above 5 %, a stuck queue and a stopped worker. The backend suite runs on a throwaway database schema with coverage enforced (89 % of lines overall, 95 % in `services/`), and a Playwright test drives the whole journey in a browser. A runbook and an architecture document are in `docs/`.
+**Phase 7 — tests, observability and documentation (done).** Structured logs carry a request id and a job id; errors reach Sentry once a DSN is set; `/api/health` and `/api/ready` report the process, its dependencies, the queue depth and the worker's heartbeat; alerts fire on a send error rate above 5 %, a stuck queue and a stopped worker. The backend suite runs on a throwaway database schema with coverage enforced (89 % of lines overall, 95 % in `services/`), and a Playwright test drives the whole journey in a browser. A runbook and an architecture document are in `docs/`.
 
 Phases 0 to 6 are complete: sign-in with Google, campaign editing, CSV import, attachments, the send engine (real test passed on 14 September 2026: five emails, all accepted, none sent twice), the dashboard and statistics, and data protection (export, account deletion, audit log, retention, key rotation, published terms).
 
-The plan of record is [ROADMAP.md](ROADMAP.md): ten phases, from an empty repository to public launch, each with work items, a definition of done and its own risks.
+The plan of record is [ROADMAP.md](ROADMAP.md): ten phases, from an empty repository to public launch, each with work items, a definition of done and its own risks. Phase 8 (production deployment) is done in practice, since the application is deployed and used. The restore test, the count of beta testers who ran a real campaign and the public launch are not recorded in the repository. Phase 9 (post-MVP) is not started.
 
 Still open from Phase 0: the Google verification request. Until it is filed and granted, the consent screen is capped at the test users and refresh tokens expire after seven days.
 
@@ -73,8 +81,8 @@ Decided on 10 September 2026. The reasoning, including three deliberate departur
 
 | Layer         | Choice                                                       |
 | ------------- | ------------------------------------------------------------ |
-| Frontend      | React 19, Vite, TypeScript, Tailwind CSS, React Router       |
-| Backend       | Node.js, Express 5, TypeScript                               |
+| Frontend      | React, Vite, TypeScript, Tailwind CSS, React Router          |
+| Backend       | Node.js, Express, TypeScript                                 |
 | Database      | PostgreSQL on Neon                                           |
 | Queue         | BullMQ on Redis                                              |
 | Email         | Gmail API (`users.messages.send`) over OAuth 2.0             |
@@ -267,4 +275,4 @@ No right to use, copy, modify or distribute this software is granted. See [LICEN
 
 ---
 
-Daniel Nagoloum Talla — [GitHub](https://github.com/nagoloumdaniel) · [Portfolio](https://nagoloum.vercel.app)
+Daniel Nagoloum Talla — [GitHub](https://github.com/nagoloumdaniel) · [Portfolio](https://nagoloum.dev)
